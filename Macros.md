@@ -10,7 +10,7 @@ Developers will be billed for macro run time. This is not currently implemented,
 Currently, macros can be fired by the rules engine on orders, as an action or via a schedule orvia the API as part of of a wider part of customisation.
 
 ## Participation
-In order to take part in the closed beta, you will need to request access either via the Ticketsystem under the API support category or directly from Nik (​nik@linnsystems.com​). Please notethat, currently (03/01/18) all customers who want to use the application need to be added to thebeta by a member of Linn Systems
+In order to take part in the closed beta, you will need to request access either via the Ticket system under the API support category or directly from Nik (​nik@linnsystems.com​). Please note that, currently (03/01/18) all customers who want to use the application need to be added to the beta by a member of Linn Systems
 
 ## Installation
 Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which alsoprovides compilation, basic syntax highlighting and debug information in the case of compileerrors. An example is provided later in this document.
