@@ -16,7 +16,9 @@ In order to take part in the closed beta, you will need to request access either
 Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which alsoprovides compilation, basic syntax highlighting and debug information in the case of compileerrors. An example is provided later in this document.
 
 ## Macro Format
-The new macro framework uses .net Core 1.0. Each macro uses a standard format and hasaccess to the standard Linnworks.net API built in, so there is no need for authorization steps.A standard visual studio solution is available that has several projects that will allow developersto test macros without running them on Linnworks servers, by providing application credentialsand a valid token. The solution is available ​here​.Each macro must contain an Execute method, as per the LinnworksMacro.cs file in theLinnMacroCustomer example project.The execute method can have any parameters passed to it, including complex types and mayalso have any return object.
+The new macro framework uses .net Core 1.0. Each macro uses a standard format and hasaccess to the standard Linnworks.net API built in, so there is no need for authorization steps.A standard visual studio solution is available that has several projects that will allow developersto test macros without running them on Linnworks servers, by providing application credentialsand a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
+
+Each macro must contain an Execute method, as per the LinnworksMacro.cs file in theLinnMacroCustomer example project.The execute method can have any parameters passed to it, including complex types and mayalso have any return object.
 
 ## Namespaces
 The references given in the example solution are the only available namespaces. Please notethat this is not extensible by developers. Unknown namespaces will be ignored and result incompile errors.
