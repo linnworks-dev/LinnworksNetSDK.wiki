@@ -72,6 +72,8 @@ namespace LinnworksMacro
 
 Logging into the developer portal and clicking on the Macros menu item and adding a new macro gives the following screen:
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/new-macro.PNG)
+
 **Name:** Name must between a length of 1 and 30 characters, and only allows numbers, letters and underscores
 
 **Execution Type​**: See ​Triggers 
@@ -79,6 +81,8 @@ Logging into the developer portal and clicking on the Macros menu item and addin
 **Plan Type​**: See ​Resource Use
 
 **Description​**: This is shown to the customer, so please make it as descriptive as possible if your macro will be widely available. Once created, double clicking the entry in the macro screen will bring up the edit dialog. Here there is a tab to paste in your macro code. The entire namespace and using statements need to be pasted into the editor.
+
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/dev-portal-compiler.PNG)
 
 Clicking compile and save will show debug information at the bottom of the screen in the case that the macro could not compile.In order for a customer to run a macro, they must install an application. It is recommended that an application type of System Integration is used. The following is an example manifest for the macro previously described.
 
@@ -111,10 +115,16 @@ In order for the manifest to work correctly, there must be a module with a type 
 ## Rules Engine Triggered - Customer Actions
 Once a customer has installed the application, either via installation URL or the application store, if the app is public, it needs to be “configured” by the customer. Once added to the macros beta, customers will have access to the macro configuration functionality, which is stored under the Apps menu:
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/apps-menu.PNG)
+
 Opening this screen will show all currently configured macros. Despite there currently being nouser configuration of rules engine macros, this may not always be the case. For this reason,
 click Add New Configuration. A new window will appear that shows all unconfigured scheduled and rules engine macros.Select the rules engine macro and click Create Configuration.
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/rules-engine-config.PNG)
+
 The configuration must be named, which can be done after Create Configuration is clicked. It is important to note that when assigning this as a rules engine execution action, the configuration name is used. This is in order to support parameters being passed to the code in the future.Ensure that the configuration is enabled in the macro configuration screen and refresh Linnworks. You can then set this configuration as a rules engine execution action:
+
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/rules-engine-action.PNG)
 
 The normal Linnworks workflow of saving the rule and enabling it still apply.
 
@@ -135,8 +145,12 @@ previously described. The interface will detect that it is a scheduled macro and
 supplying just the configuration name, a schedule will have to be established by clicking New
 Schedule:
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/macro-config.PNG)
+
 The scheduling process is similar to how schedules are designed in Linnworks.net > Data
 Import / Export and so should be familiar.
+
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/schedule-config.PNG)
 
 Once saved and enabled, the job will be scheduled to run at the time(s) given in the
 configuration.
@@ -212,6 +226,8 @@ passing elements of this session to the API context. It then calls macro.Execute
 below, the default project has been altered to match the input and output parameters of the
 macro.
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/linn-macro-customer.PNG)
+
 ## Debugging
 Please note that all API calls are live and will modify the Linnworks database straight away,
 rather than requiring any kind of save step such as the order object would have needed in an
@@ -230,6 +246,10 @@ object explorer or the Immediate Window (or IDE equivalent) would be more approp
 
 The modified code below shows an example of inspecting an order:
 
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/inspecting-an-order.PNG)
+
 Alternatively using the Immediate Window:
+
+![](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/wiki-assets/immediate-window.PNG)
 
 Please note that this kind of debugging is only available when the code execution is paused at a breakpoint.
