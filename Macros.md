@@ -1,22 +1,24 @@
 # Linnworks.net Macros - A brief guide
 
+_Note that this documentation is a work-in-progress as we improve the infrastructure behind macros_
+
 ## General
-This document is intended for macro developers. Please note that there is a shift in the way that macros are treated in Linnworks.net. Macros are added to a developer’s account and are installed on a user’s account as an application. Without the desktop environment, new macros are run via our servers and as such, there will be a cost associated with the runtime they use. In the current state of the closed beta, this is not in place. With the system being in closed beta, there is a continuous process of updates and refinements. Updates on macros can be found <here>
+This document is intended for macro developers. Please note that there is a shift in the way that macros are treated in Linnworks.net. Macros are added to a developer’s account and are installed on a user’s account as an application. Without the desktop environment, new macros are run via our servers and as such, there will be a cost associated with the runtime they use. In the current state of the closed beta, this is not in place. With the system being in closed beta, there is a continuous process of updates and refinements.
 
 ## Billing
-Developers will be billed for macro run time. This is not currently implemented, but will be inplace in the near future. As it will be developer accounts that will be charged for macro run time,it is suggested that developers consider an application payment plan when the application iscreated.
+Developers will be billed for macro run time if they exceed a total number of hours the macro has run in a given month. This is not currently implemented, but will be in place in the near future. As it will be developer accounts that will be charged for macro run time, it is suggested that developers consider an application payment plan when the application is created, if they expect this limit to be reached.
 
 ## Triggers
 Currently, macros can be fired by the rules engine on orders, as an action or via a schedule or via the API as part of of a wider part of customisation.
 
 ## Participation
-In order to take part in the closed beta, you will need to request access either via the Ticket system under the API support category or directly from Nik (​nik@linnsystems.com​). Please note that, currently (03/01/18) all customers who want to use the application need to be added to the beta by a member of Linn Systems
+In order to take part in the closed beta, you will need to request access either via the Ticket system under the API support category or directly from Nik (​nik@linnsystems.com​). Please note that, currently (04/09/18) all customers who want to use the application need to be added to the beta by a member of Linn Systems
 
 ## Installation
 Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which also provides compilation, basic syntax highlighting and debug information in the case of compile errors. An example is provided later in this document.
 
 ## Macro Format
-The new macro framework uses .net Core 1.0. Each macro uses a standard format and has access to the standard Linnworks.net API built in, so there is no need for authorization steps. A standard visual studio solution is available that has several projects that will allow developers to test macros without running them on Linnworks servers, by providing application credentials and a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
+The new macro framework uses .net Core 2.1. Each macro uses a standard format and has access to the standard Linnworks.net API built in, so there is no need for authorization steps. A standard visual studio solution is available that has several projects that will allow developers to test macros without running them on Linnworks servers, by providing application credentials and a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
 
 Each macro must contain an Execute method, as per the LinnworksMacro.cs file in the LinnMacroCustomer example project. The execute method can have any parameters passed to it, including complex types and may also have any return object.
 
@@ -156,7 +158,7 @@ Once saved and enabled, the job will be scheduled to run at the time(s) given in
 configuration.
 
 ## API Macros
-One use case for API macros could be native application that compiles stats on Linnworks data
+One use case for API macros could be a native application that compiles stats on Linnworks data
 and then displays these to the user in a dashboard format. The application calls the macro run
 on the initialize and uses the return object to build the dashboard.
 
