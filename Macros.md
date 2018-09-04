@@ -105,3 +105,58 @@ Clicking compile and save will show debug information at the bottom of the scree
 ```
 
 In order for the manifest to work correctly, there must be a module with a type of **​MacroModule**​. In the parameters, there must be an entry with where the name is **​MacroName​**, and a value which matches the name of the macro as entered in the macros screen. In our example, this is called ​**ExampleMacro​**. This manifest can then be saved and installed. It is possible, as with other application types, to have multiple modules in an application manifest.Please note that once an application with a macro in the manifest has been installed, the plan type, execution length and code cannot be changed. There is no versioning on macros, as there is with application manifests.
+
+## Rules Engine Triggered - Customer Actions
+Once a customer has installed the application, either via installation URL or the application store, if the app is public, it needs to be “configured” by the customer. Once added to the macros beta, customers will have access to the macro configuration functionality, which is stored under the Apps menu:
+
+Opening this screen will show all currently configured macros. Despite there currently being nouser configuration of rules engine macros, this may not always be the case. For this reason,
+click Add New Configuration. A new window will appear that shows all unconfigured scheduled and rules engine macros.Select the rules engine macro and click Create Configuration.
+
+The configuration must be named, which can be done after Create Configuration is clicked. It is important to note that when assigning this as a rules engine execution action, the configuration name is used. This is in order to support parameters being passed to the code in the future.Ensure that the configuration is enabled in the macro configuration screen and refresh Linnworks. You can then set this configuration as a rules engine execution action:
+
+The normal Linnworks workflow of saving the rule and enabling it still apply.
+
+## Scheduled Macros - Customer Actions
+Similar to rules engine macros described above, macros can be scheduled by a customer to
+occur as and when they wish.
+
+Macros designed to be used as scheduled macros have no required parameters. Again, they
+will accept custom parameters in the future. Similarly, they should be considered void methods,
+as nothing can be done with any returned values.
+
+Scheduled macros are entered into the developer portal in exactly the same way as rules
+engine macros, as described above, with the exception of their type. The manifest has no
+special requirements.
+
+Once installed by a customer, they will have to configure the macro in the same way as
+previously described. The interface will detect that it is a scheduled macro and instead of
+supplying just the configuration name, a schedule will have to be established by clicking New
+Schedule:
+
+The scheduling process is similar to how schedules are designed in Linnworks.net > Data
+Import / Export and so should be familiar.
+
+Once saved and enabled, the job will be scheduled to run at the time(s) given in the
+configuration.
+
+## API Macros
+One use case for API macros could be native application that compiles stats on Linnworks data
+and then displays these to the user in a dashboard format. The application calls the macro run
+on the initialize and uses the return object to build the dashboard.
+
+This type of macro can be run via the Linnworks.net api. The type of the macro needs to be set
+to API and the manifest is identical to the other examples in this thread.
+
+To run a macro you need to send a POST request to the Macro/Run endpoint. The endpoint
+takes a FormDataCollection ​as the only parameter. The collection must contain an entry for
+macroName ​and applicationName​. For instance, if you also wished to pass a string called
+folderName, the collection might look like:
+applicatioName=MyApplication&macroName=MyAPIMacro&folderName=SendToday.
+
+The maximum request length is 100kb.
+
+The request is also case insensitive, so including properties named Example and example will
+pick one of these properties.
+
+The return type from the macro will be passed back to the calling method as an object to be
+deserialized or cast as appropriate.
