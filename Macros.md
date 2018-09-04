@@ -160,3 +160,74 @@ pick one of these properties.
 
 The return type from the macro will be passed back to the calling method as an object to be
 deserialized or cast as appropriate.
+
+# Using the SDK
+## SDK vs Developer Portal
+The SDK is designed to aid a developer in creating macros before they added to the developer
+portal. The edit macro screen in the developer portal is not intended for use as a development
+environment. There are no plans to include any further features in this editor. Features such as
+intellisense (autocomplete) are available through .net capable IDEs such as visual studio (or VS
+Code), JetBrain’s Rider or Eclipse with a plugin like aCute. Whilst debugging capability may vary
+across these IDEs, this guide was produced using Visual Studio 2017.
+
+The developer portal is also not capable of running the code and debugging. The SDK has been
+designed to give you a mocked environment to run macros.
+
+## SDK Projects
+The SDK contains multiple projects: 
+* **LinnworksMacro**: ​Where your macro code should be written
+* **LinnMacroCustomer**:​ Allows you to mock the macro framework and execute the macro code.
+* **LinnworksAPI**: For reference only. ​Modifying the API will not propagate to the live macro
+framework and compilation may fail when adding your macro code to the developer portal.
+* **LinnworksMacroHelpers**: For reference only.​ Similar to the API, this cannot be modified. In
+time helper methods will be added to this project when the need arises. These methods will be
+available in the live environment.
+
+The SDK is designed to mimic the live environment. When you have created a macro, you only
+need to add the code from the LinnworksMacro.LinnworksMacro.cs file into the portal as
+described previously.
+
+## LinnworksMacro
+This project contains a single file, named LinnworksMacro.cs. By default, it contains a sample
+macro that takes a StockItemId guid and returns a StockItemInv class. This particular example is
+designed to be used as an API macro, hence it has a return class.
+
+To be consistent, this documentation will use the rules engine example code from above
+
+## LinnMacroCustomer
+This is a console application that sets up an API context which allows the macro’s execute
+method to use the Linnworks API. The project has a single Program.cs file.
+
+To use the API in any form a session is needed and hence in the file, you are prompted to give
+an application Id, application secret and application token.
+
+It is recommended to create a test application in the developer portal for testing macros with,
+installing it on your own developer Linnworks.net account. The application type can be a system
+integration with the default manifest.
+
+After adding these properties, the program uses authorize by application to get a session,
+passing elements of this session to the API context. It then calls macro.Execute. In the example
+below, the default project has been altered to match the input and output parameters of the
+macro.
+
+## Debugging
+Please note that all API calls are live and will modify the Linnworks database straight away,
+rather than requiring any kind of save step such as the order object would have needed in an
+old Desktop order script. It is highly recommended that test orders are available when
+debugging new macro code. Similarly for API calls that modify a user’s Linnworks system, such
+as deleting system currency conversions, linnworks locations or printing documents, are also
+live and so appropriate test data and scenarios should be set up to debug.
+
+Setting a breakpoint (VS Shortcut F9) at the top of your Execute method will allow you to step
+through the code and inspect the objects as they are set. Running the LinnmacroCustomer
+project will execute the code up to the first breakpoint.
+
+Please be aware that using commands such as writing to the console or local file system will
+have no effect in the production environment and so appropriate use of breakpoints and either
+object explorer or the Immediate Window (or IDE equivalent) would be more appropriate.
+
+The modified code below shows an example of inspecting an order:
+
+Alternatively using the Immediate Window:
+
+Please note that this kind of debugging is only available when the code execution is paused at a breakpoint.
