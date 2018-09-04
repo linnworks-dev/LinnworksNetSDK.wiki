@@ -1,30 +1,30 @@
 # Linnworks.net Macros - A brief guide
 
 ## General
-This document is intended for macro developers. Please note that there is a shift in the way thatmacros are treated in Linnworks.net. Macros are added to a developer’s account and areinstalled on a user’s account as an application.Without the desktop environment, new macros are run via our servers and as such, there will bea cost associated with the runtime they use. In the current state of the closed beta, this is not inplace.With the system being in closed beta, there is a continuous process of updates and refinements.Updates on macros can be found <here>
+This document is intended for macro developers. Please note that there is a shift in the way that macros are treated in Linnworks.net. Macros are added to a developer’s account and are installed on a user’s account as an application.Without the desktop environment, new macros are run via our servers and as such, there will be a cost associated with the runtime they use. In the current state of the closed beta, this is not in place. With the system being in closed beta, there is a continuous process of updates and refinements.Updates on macros can be found <here>
 
 ## Billing
 Developers will be billed for macro run time. This is not currently implemented, but will be inplace in the near future. As it will be developer accounts that will be charged for macro run time,it is suggested that developers consider an application payment plan when the application iscreated.
 
 ## Triggers
-Currently, macros can be fired by the rules engine on orders, as an action or via a schedule orvia the API as part of of a wider part of customisation.
+Currently, macros can be fired by the rules engine on orders, as an action or via a schedule or via the API as part of of a wider part of customisation.
 
 ## Participation
 In order to take part in the closed beta, you will need to request access either via the Ticket system under the API support category or directly from Nik (​nik@linnsystems.com​). Please note that, currently (03/01/18) all customers who want to use the application need to be added to the beta by a member of Linn Systems
 
 ## Installation
-Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which alsoprovides compilation, basic syntax highlighting and debug information in the case of compileerrors. An example is provided later in this document.
+Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which also provides compilation, basic syntax highlighting and debug information in the case of compile errors. An example is provided later in this document.
 
 ## Macro Format
-The new macro framework uses .net Core 1.0. Each macro uses a standard format and hasaccess to the standard Linnworks.net API built in, so there is no need for authorization steps.A standard visual studio solution is available that has several projects that will allow developersto test macros without running them on Linnworks servers, by providing application credentialsand a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
+The new macro framework uses .net Core 1.0. Each macro uses a standard format and has access to the standard Linnworks.net API built in, so there is no need for authorization steps.A standard visual studio solution is available that has several projects that will allow developers to test macros without running them on Linnworks servers, by providing application credentials and a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
 
-Each macro must contain an Execute method, as per the LinnworksMacro.cs file in theLinnMacroCustomer example project.The execute method can have any parameters passed to it, including complex types and mayalso have any return object.
+Each macro must contain an Execute method, as per the LinnworksMacro.cs file in the LinnMacroCustomer example project.The execute method can have any parameters passed to it, including complex types and may also have any return object.
 
 ## Namespaces
-The references given in the example solution are the only available namespaces. Please notethat this is not extensible by developers. Unknown namespaces will be ignored and result incompile errors.
+The references given in the example solution are the only available namespaces. Please note that this is not extensible by developers. Unknown namespaces will be ignored and result in compile errors.
 
 ## Limitations
-Macros do not currently have access to communicate externally. At this time, this includes allSystem.Net and System.Web namespaces.
+Macros do not currently have access to communicate externally. At this time, this includes all System.Net and System.Web namespaces.
 
 ## Releases
 * File transfers via FTP/FTPS/SFTP
