@@ -15,7 +15,7 @@ Currently, macros can be fired by the rules engine on orders, as an action or vi
 In order to take part in the closed beta, you will need to request access either via the Ticket system under the API support category or directly from Nik (​nik@linnsystems.com​). Please note that, currently (04/09/18) all customers who want to use the application need to be added to the beta by a member of Linn Systems.
 
 ## Installation
-Code must be pasted into the developer portal (​https://developer.linnworks.com/​), which also provides compilation, basic syntax highlighting and debug information in the case of compile errors. An example is provided later in this document.
+Code must be pasted into the developer portal (​https://developer.linnworks.com​), which also provides compilation, basic syntax highlighting and debug information in the case of compile errors. An example is provided later in this document.
 
 ## Macro Format
 The new macro framework uses .net Core 2.1. Each macro uses a standard format and has access to the standard Linnworks.net API built in, so there is no need for authorization steps. A standard visual studio solution is available that has several projects that will allow developers to test macros without running them on Linnworks servers, by providing application credentials and a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
