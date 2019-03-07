@@ -28,7 +28,7 @@ The references given in the example solution are the only available namespaces. 
 ## Limitations
 Macros do not currently have access to communicate externally. At this time, this includes all System.Net and System.Web namespaces.
 
-## Releases
+## Supported Web Communications
 * File transfers via FTP/FTPS/SFTP
 * Send emails
 * Passing parameters to a macro
