@@ -5,9 +5,6 @@ _Note that this documentation is a work-in-progress as we improve the infrastruc
 ## General
 This document is intended for macro developers. Please note that there is a shift in the way that macros are treated in Linnworks.net. Macros are added to a developer’s account and are installed on a user’s account as an application. Without the desktop environment, new macros are run via our servers and as such, there will be a cost associated with the runtime they use. In the current state of the closed beta, this is not in place. With the system being in closed beta, there is a continuous process of updates and refinements.
 
-## Billing
-Developers will be billed for macro run time if they exceed a total number of hours the macro has run in a given month. This is not currently implemented, but will be in place in the near future. As it will be developer accounts that will be charged for macro run time, it is suggested that developers consider an application payment plan when the application is created, if they expect this limit to be reached.
-
 ## Triggers
 Currently, macros can be fired by the rules engine on orders, as an action or via a schedule or via the API as part of of a wider part of customisation.
 
