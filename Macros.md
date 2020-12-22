@@ -28,6 +28,11 @@ Macros do not currently have access to communicate externally. At this time, thi
 * Passing parameters to a macro
 * Macro logger
 
+Currently, you are not allowed to make direct external API calls (including SMTP and FTP) due to security reasons.
+However, you can still communicate externally by using our proxy; in order to test locally, you will be able to use the System.Net namespace, however, when uploading the code to Linnworks, you will have to replace the calls with our own proxied methods which you can find [here](https://github.com/LinnSystems/LinnworksNetSDK/blob/master/Linnworks/src/netcore/LinnworksMacroHelpers/Interfaces/IProxyHelper.cs). 
+
+Note that those methods won't work locally, hence, in order to test them, you will have to run your code on Linnworks and log the results.
+
 ## Resource Use
 Macros can be measured in both run time and memory usage. Run times can be defined in the edit macro screen between 30 seconds and 5 minutes (specified in seconds). At the defined timeout period, the runtime is ended, regardless of whether the execution is finished. Plan Type,which equates to memory usage, has the same kind of restrictions and resolution. The plan type allocations are:
 
