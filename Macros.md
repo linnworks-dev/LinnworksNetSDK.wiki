@@ -14,7 +14,15 @@ Code must be pasted into the developer portal (​https://developer.linnworks.co
 ## Macro Format
 The new macro framework uses .net Core 2.1. Each macro uses a standard format and has access to the standard Linnworks.net API built in, so there is no need for authorization steps. A standard visual studio solution is available that has several projects that will allow developers to test macros without running them on Linnworks servers, by providing application credentials and a valid token. The solution is available ​[here](https://github.com/LinnSystems/LinnworksNetSDK/tree/master/Linnworks/src/netcore)​.
 
-Each macro must contain an Execute method, as per the LinnworksMacro.cs file in the LinnMacroCustomer example project. The execute method can have any parameters passed to it, including complex types and may also have any return object.
+Each macro must contain an Execute method, as per the LinnworksMacro.cs file in the LinnMacroCustomer example project. The execute method can have any return object. However, parameters must be one of the following System types:
+* System.String
+* System.Int16
+* System.Int32
+* System.Double
+* System.Decimal
+* System.Boolean
+* System.DateTime
+* System.Guid
 
 ## Namespaces
 The references given in the example solution are the only available namespaces. Please note that this is not extensible by developers. Unknown namespaces will be ignored and result in compile errors.
